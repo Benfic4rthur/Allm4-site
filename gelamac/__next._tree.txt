@@ -1,0 +1,4 @@
+:HL["/gelamac/_next/static/css/d473355e759151be.css","style"]
+:HL["/i18n/language.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"F_dNHgS6n8VSKvML1uEWn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

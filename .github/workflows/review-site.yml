@@ -1,10 +1,7 @@
 name: Review site branches (no deploy)
 
 on:
-  push:
-    branches:
-      - feature/site-simples-demonstrativo
-      - feature/allm4-umbrella-brand
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -1,12 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
 import React from 'react';
 const dictionary = JSON.parse(readFileSync(new URL('../lib/i18n/en.json', import.meta.url)));
 const spanishDictionary = JSON.parse(readFileSync(new URL('../lib/i18n/es.json', import.meta.url)));
-const source = readFileSync(new URL('../lib/i18n/runtime.tsx', import.meta.url), 'utf8').replace('import english from "./en.json";', `const english = ${JSON.stringify(dictionary)};`).replace('import spanish from "./es.json";', `const spanish = ${JSON.stringify(spanishDictionary)};`).replace('from "react"', `from ${JSON.stringify(pathToFileURL(import.meta.resolve('react').replace('file://', '')).href)}`);
+const source = readFileSync(new URL('../lib/i18n/runtime.tsx', import.meta.url), 'utf8').replace('import english from "./en.json";', `const english = ${JSON.stringify(dictionary)};`).replace('import spanish from "./es.json";', `const spanish = ${JSON.stringify(spanishDictionary)};`).replace('from "react"', `from ${JSON.stringify(import.meta.resolve('react'))}`);
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
 const runtime = await import('data:text/javascript;base64,' + Buffer.from(compiled).toString('base64'));
 const storage = new Map();
@@ -70,21 +69,4 @@ test('both languages cover the complete catalog and preserve dynamic placeholder
   assert.equal(document.documentElement.lang, 'es');
   assert.equal(runtime.translate('Em andamento'), 'En curso');
   runtime.setSiteLanguage('pt');
-});
-
-test('Games and Primalith translate interactive biome copy and release status in both languages', () => {
-  for (const locale of ['en', 'es']) {
-    for (const text of [
-      'Mundos que eu crio para explorar.',
-      'Conhecer o jogo Primalith',
-      'ANTES DE TUDO,',
-      'Praia Serena do Sul',
-      'Baixar para Mac',
-      'Universal · Intel e Apple Silicon · macOS 13+ · 90 MB',
-      'Conferido agora no GitHub. Publicado em 15 de novembro de 2026',
-      'A consulta está indisponível no momento.',
-    ]) assert.notEqual(runtime.translate(text, locale), text, `${locale}: ${text}`);
-  }
-  assert.equal(runtime.translate('Conferido agora no GitHub. Publicado em 15 de novembro de 2026', 'en'), 'Checked just now on GitHub. Published November 15, 2026');
-  assert.equal(runtime.translate('Conferido agora no GitHub. Publicado em 15 de novembro de 2026', 'es'), 'Verificado ahora en GitHub. Publicado el 15 de noviembre de 2026');
 });

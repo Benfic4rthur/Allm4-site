@@ -1,7 +1,7 @@
 import { cp, copyFile, mkdir, readFile, readdir, rm, stat, access, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseBundledRelease, ASSET_NAME } from "../src/release.mjs";
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -64,7 +64,7 @@ async function releaseFiles() {
   throw new Error("No verified Trio package found in sites/trio/distribution.");
 }
 
-const { content, runtimeCopy } = await import(path.join(siteRoot, "content.mjs"));
+const { content, runtimeCopy } = await import(pathToFileURL(path.join(siteRoot, "content.mjs")).href);
 validateTranslations(content, "content");
 validateTranslations(runtimeCopy, "runtimeCopy");
 const template = await readFile(path.join(siteRoot, "index.template.html"), "utf8");

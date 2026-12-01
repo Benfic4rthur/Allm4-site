@@ -67,7 +67,7 @@ export function StudioExtensions() {
                   />
                   <div>
                     <h3>{extension.name}</h3>
-                    <p className="studio-platforms">{extension.platforms.join(" · ")}</p>
+                    <p className="studio-platforms">{extension.platforms.flatMap((platform, index) => index ? [" · ", platform] : [platform])}</p>
                   </div>
                   <span className="studio-product-arrow"><ArrowUpRight size={19} aria-hidden="true" /></span>
                 </div>

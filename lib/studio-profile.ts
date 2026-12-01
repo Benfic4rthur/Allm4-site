@@ -31,7 +31,7 @@ export const experiences: StudioExperience[] = [
   },
   {
     company: "Thomson Reuters",
-    role: "Fiscon Analyst · Java Web",
+    role: "Fiscont Analyst · Java Web",
     period: "mar. 2023 a mar. 2024",
     summary:
       "Atuação em aplicações Java Web da área fiscal, análise de incidentes e suporte fiscal e contábil no software Domínio.",

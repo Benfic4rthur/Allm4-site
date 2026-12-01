@@ -78,7 +78,7 @@
   "Fale comigo pelo WhatsApp. No LinkedIn, minha trajetória. No GitHub, o que construo.": "Get in touch on WhatsApp, explore my background on LinkedIn, or see what I'm building on GitHub.",
   "mar. 2024 a set. 2026": "Mar 2024 – Sep 2026",
   "Desenvolvimento e manutenção de soluções corporativas, com novas funcionalidades e correções. Atuação no MPCE com Sydle One, regras de negócio, tratamento de incidentes e operação assistida.": "Developed and maintained enterprise software, delivering features and fixes. Worked on MPCE solutions with Sydle One, implementing business rules, resolving incidents and supporting production operations.",
-  "Fiscon Analyst · Java Web": "Fiscon Analyst · Java Web",
+  "Fiscont Analyst · Java Web": "Fiscont Analyst · Java Web",
   "mar. 2023 a mar. 2024": "Mar 2023 – Mar 2024",
   "Atuação em aplicações Java Web da área fiscal, análise de incidentes e suporte fiscal e contábil no software Domínio.": "Worked on Java web applications for tax workflows, investigated incidents and provided tax and accounting software support for Domínio.",
   "Desenvolvedor Java Júnior": "Junior Java Developer",
@@ -1712,5 +1712,11 @@
   "mãos.": "hands.",
   "Ver download": "View download",
   "Baixar": "Download",
-  "downloads acumulados": "total downloads"
+  "downloads acumulados": "total downloads",
+  "Mais silêncio quando está tranquilo. Mais ventilação à medida que a temperatura sobe.": "Quieter when things are calm. More airflow as the temperature rises.",
+  "{{0}}% de rotação": "{{0}}% fan speed",
+  "macOS {{0}} ou superior · Apple Silicon e Intel": "macOS {{0}} or later · Apple Silicon and Intel",
+  "Apple Silicon e Intel": "Apple Silicon and Intel",
+  "{{0}} · Grátis": "{{0}} · Free",
+  "Copiar {{0}}": "Copy {{0}}"
 }

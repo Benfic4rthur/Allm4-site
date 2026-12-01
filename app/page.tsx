@@ -69,7 +69,7 @@ export default function Home() {
                       <Image className="studio-product-icon" src={`${publicBasePath}${product.icon}`} alt="" width={48} height={48} unoptimized />
                       <div>
                         <h3>{product.name}</h3>
-                        <p className="studio-platforms">{product.platforms.join(" · ")}</p>
+                        <p className="studio-platforms">{product.platforms.flatMap((platform, index) => index ? [" · ", platform] : [platform])}</p>
                       </div>
                       <span className="studio-product-arrow"><ArrowUpRight size={19} aria-hidden="true" /></span>
                     </div>

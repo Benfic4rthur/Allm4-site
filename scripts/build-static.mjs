@@ -25,6 +25,10 @@ const build = spawnSync(process.execPath, [next, "build"], {
 if (build.error) throw build.error;
 if (build.status !== 0) process.exit(build.status ?? 1);
 
+const studioHome = spawnSync(process.execPath, [join(root, "scripts/build-studio-home.mjs")], { cwd: root, stdio: "inherit" });
+if (studioHome.error) throw studioHome.error;
+if (studioHome.status !== 0) process.exit(studioHome.status ?? 1);
+
 for (const file of [
   "index.html",
   "trio/index.html",

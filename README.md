@@ -152,6 +152,8 @@ O deslocamento principal e dois grupos visuais por capítulo usam animações CS
 
 ## Publicação
 
+A home publicada é a do estúdio, em `sites/studio-home/`. Depois do `next build`, `npm run build:static` executa `scripts/build-studio-home.mjs`, que reaproveita as ilustrações dos produtos da home do Next.js, aplica as tags de SEO dela e grava a home do estúdio em `out/index.html`. As páginas dos produtos continuam vindo do Next.js.
+
 O site continua hospedado no GitHub Pages, com o domínio `allm4.com`. As validações e a exportação são executadas localmente; nenhum workflow dispara automaticamente em pushes, pull requests ou horários agendados. Envie os commits de código com `[skip actions]` e os arquivos prontos de `out/` para a branch `codex/pages-published`, sem arquivos de desenvolvimento ou metadados do macOS. Quando a versão estiver pronta, acione uma única vez **Deploy Allm4 site to GitHub Pages** por `workflow_dispatch`, usando a branch `main`. Esse workflow apenas envia o conteúdo pronto de `codex/pages-published` ao Pages; não instala dependências, compila nem executa CI. Os workflows de revisão e segurança ficam disponíveis apenas para acionamento manual.
 
 ### Exportação para publicação manual, sem GitHub Actions

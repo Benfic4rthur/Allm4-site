@@ -1,4 +1,4 @@
 :HL["/gelamac/_next/static/css/d473355e759151be.css","style"]
 :HL["/i18n/language.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"qDqvtk_k9PpIgGw0enYc9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"0WF99vEL6lL-niE9cer10","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

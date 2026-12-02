@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import postcss from 'postcss';
+import { lightArtworkStyles } from './artwork-light.mjs';
 
 const repositoryRoot = new URL('../../', import.meta.url);
 const readSource = path => readFileSync(new URL(path, repositoryRoot), 'utf8');
@@ -117,4 +118,5 @@ export const originalArtworkStyles = [
   .original-artwork .studio-art-scene{transform:scale(1.15)}
 }
 `,
+  lightArtworkStyles,
 ].join('\n');

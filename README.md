@@ -2,7 +2,7 @@
 
 Site institucional da ALLM4, marca responsável por aplicativos e experiências de software.
 
-A home preserva o texto institucional e o símbolo grande da ALLM4 na abertura, com os aplicativos orbitando ao redor. O botão abaixo do logo reúne os ícones, faz o símbolo encolher em direção ao botão e conduz à vitrine em uma transição animada. O catálogo usa uma grade de duas colunas no desktop, seguido pelo Sobre e um rodapé escuro nas proporções da versão original. O Sobre apresenta o estúdio independente, conduzido por um único desenvolvedor, e seus princípios de utilidade, clareza e cuidado nos detalhes. Todos os produtos abrem em novas abas, sem distinguir visualmente destinos internos e externos.
+A abertura da home Horizonte mostra uma paisagem de dia ou de noite, conforme o tema escolhido. O Dock leva aos sete aplicativos e às três extensões. A galeria destaca o LUM4 e também oferece uma lista compacta. A escolha do idioma acompanha os links de produto.
 
 ## Desenvolvimento
 
@@ -28,7 +28,8 @@ O projeto usa React 19, TypeScript, Next.js 16, Vinext/Vite e Tailwind CSS 4. A 
 
 ## Estrutura principal
 
-- `app/page.tsx`: composição da home institucional.
+- `sites/studio-home/render.mjs` gera a página inicial publicada após a exportação do Next.js. A pasta `public/horizonte/` contém as paisagens, os estilos e as interações.
+- `app/page.tsx` fornece a página base do Next.js e as artes que a home reutiliza.
 - `app/umbrella.css`: apresentação visual específica da nova home da marca.
 - `app/globals.css`: estilos globais e infraestrutura visual legada compartilhada pelo projeto.
 - `components/brand/brand-mark.tsx`: símbolo e assinatura reutilizáveis da ALLM4.
@@ -52,19 +53,19 @@ O projeto usa React 19, TypeScript, Next.js 16, Vinext/Vite e Tailwind CSS 4. A 
 
 Os aplicativos exibidos na home ficam centralizados em `lib/products.ts`, nesta ordem:
 
-1. Notchficator, com destino para `https://notchficator.app`.
-2. LUM4, com destino para `https://lum4.app`.
-3. JáCopiei?, com destino para a subpágina interna `/jacopiei`.
-4. Beira, com destino para a página interna `/beira/`.
+1. LUM4, com destino para `https://lum4.app`.
+2. Beira, com destino para a página interna `/beira/`.
+3. Trio, com destino para a página interna `/trio/`.
+4. GelaMac, com destino para a página interna `/gelamac/`.
 5. Codex Reset, com destino para a página interna `/codex-reset/`.
-6. GelaMac, com destino para a página interna `/gelamac/`.
-7. Trio, com destino para a página interna `/trio/`.
+6. Notchficator, com destino para `https://notchficator.app`.
+7. JáCopiei?, com destino para a subpágina interna `/jacopiei`.
 
-Os links dos produtos abrem em uma nova aba. A órbita da marca distribui automaticamente os ícones conforme a quantidade de produtos cadastrados. Nas páginas do Beira e do Codex Reset, o cabeçalho mostra uma versão compacta ao lado do nome, consultada no GitHub e compartilhada com a informação de versão dos downloads; o número não é fixado no HTML.
+Os links dos produtos abrem em uma nova aba. O Dock, a galeria, a lista e o rodapé seguem a ordem do catálogo. Nas páginas do Beira e do Codex Reset, o cabeçalho mostra uma versão compacta ao lado do nome, consultada no GitHub e compartilhada com a informação de versão dos downloads; o número não é fixado no HTML.
 
 ## Extensões
 
-A navegação da home tem o destino **Extensões**, em `/#extensoes`. Essa seção aparece depois do catálogo de aplicativos e apresenta um card próprio do CanalNonGrato, com o ícone oficial, cores terracota, prévia do filtro, navegadores compatíveis e acesso à página `/canalnongrato/`. O ícone da extensão também participa da órbita animada junto dos aplicativos, com distribuição automática conforme os catálogos. O rodapé mantém os links de aplicativos e extensões em colunas próprias.
+A navegação da home tem o destino **Extensões**, em `/#extensoes`. Essa seção aparece depois do catálogo de aplicativos e apresenta um card próprio do CanalNonGrato, com o ícone oficial, cores terracota, prévia do filtro, navegadores compatíveis e acesso à página `/canalnongrato/`. O Dock agrupa as extensões depois dos aplicativos. O rodapé mantém os links de aplicativos e extensões em colunas próprias.
 
 `app/canalnongrato/` integra a página criada para a extensão diretamente ao ALLM4. Ela preserva a demonstração interativa de bloquear/desfazer, o guia de instalação manual para Edge e Chrome, a cópia dos endereços do navegador e os links para o repositório público. Os downloads são consultados na última release estável do repositório público `Benfic4rthur/CanalNonGrato`, sem hospedar um ZIP fixo no ALLM4. Versão, tamanho e link pertencem sempre à mesma release. A consulta ocorre ao abrir a página, ao voltar à aba e a cada cinco minutos enquanto visível. Se a API estiver indisponível ou a release estiver incompleta, o destino é a página pública `releases/latest`, sem oferecer um pacote antigo. Não há cadastro nem publicação nas lojas dos navegadores.
 
@@ -94,7 +95,7 @@ O antigo site dedicado ao aplicativo de IA local foi preservado em `app/local-ia
 
 ### Trio
 
-O Trio entra por último no catálogo, sem alterar a ordem dos aplicativos existentes. A mesma entrada alimenta sua presença na órbita e no rodapé. O cartão usa o ícone oficial em `public/products/trio-icon.png` e uma ilustração própria em HTML/CSS: controles maiores no canto da janela, com símbolos sempre visíveis e uma onda ao passar o ponteiro ou focar o cartão. O movimento é desativado quando o visitante prefere movimento reduzido.
+O Trio ocupa a terceira posição no catálogo, no Dock e no rodapé. O cartão usa o ícone oficial em `public/products/trio-icon.png` e uma ilustração própria em HTML/CSS: controles maiores no canto da janela, com símbolos sempre visíveis e uma onda ao passar o ponteiro ou focar o cartão. O movimento é desativado quando o visitante prefere movimento reduzido.
 
 A página `/trio/` preserva o site independente aprovado, com versões em português, inglês e espanhol, demonstrações que atuam apenas no navegador e retorno à home do ALLM4. Seu seletor compartilha a preferência `allm4.language.v1`, sem acrescentar uma segunda barra de idiomas. As traduções do catálogo e da descrição acessível da arte ficam em `lib/i18n/en.json` e `lib/i18n/es.json`.
 

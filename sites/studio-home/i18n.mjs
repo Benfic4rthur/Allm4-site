@@ -1,6 +1,12 @@
-// Translation support for the local studio preview only.
+// Studio homepage translations.
 export const previewI18nOverrides = {
   en: {
+    'Visualização dos aplicativos': 'App view',
+    'Galeria': 'Gallery',
+    'Lista': 'List',
+    'Abrir menu': 'Open menu',
+    'Fechar menu': 'Close menu',
+    'Um Mac clássico em uma colina à beira-mar.': 'A classic Mac on a hill by the sea.',
     'Aplicativos para Mac': 'Mac apps',
     'Extensões para navegador': 'Browser extensions',
     'Escolha um ícone para conhecer o projeto': 'Choose an icon to explore the project',
@@ -23,6 +29,12 @@ export const previewI18nOverrides = {
     'Full Stack Developer': 'Full Stack Developer',
   },
   es: {
+    'Visualização dos aplicativos': 'Vista de aplicaciones',
+    'Galeria': 'Galería',
+    'Lista': 'Lista',
+    'Abrir menu': 'Abrir menú',
+    'Fechar menu': 'Cerrar menú',
+    'Um Mac clássico em uma colina à beira-mar.': 'Un Mac clásico en una colina junto al mar.',
     'Aplicativos para Mac': 'Aplicaciones para Mac',
     'Extensões para navegador': 'Extensiones para navegador',
     'Escolha um ícone para conhecer o projeto': 'Elige un icono para conocer el proyecto',

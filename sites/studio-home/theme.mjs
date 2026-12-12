@@ -1,7 +1,7 @@
-// Local preview theme support. The published application is unchanged.
+import { sun, moon } from './controls.mjs';
 export const themeHead = `<script>(function(){var theme;try{var saved=localStorage.getItem('allm4.preview.theme.v1');if(saved==='dark'||saved==='light')theme=saved}catch{}if(!theme)theme=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=theme})()</script>`;
 
-export const themeControl = `<button type="button" class="theme-toggle" id="theme-switch" role="switch" aria-checked="false" aria-label="Modo escuro"><span class="theme-label">Escuro</span><span class="theme-track" aria-hidden="true"><span></span></span></button>`;
+export const themeControl = `<button type="button" class="theme-toggle" id="theme-switch" role="switch" aria-checked="false" aria-label="Modo escuro"><span class="light-symbol">${sun}</span><span class="night-symbol">${moon}</span></button>`;
 
 export const themeStyles = `
 :root{

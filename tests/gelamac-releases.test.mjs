@@ -28,12 +28,14 @@ test("falhas da API preservam o fallback local sob /gelamac/", async () => {
   for (const fetcher of [async () => new Response(null, { status: 403 }), async () => new Response("invalid"), async () => { throw new Error("offline"); }]) assert.deepEqual(await fetchGelaMacRelease(fetcher), bundledRelease);
   assert.equal(bundledRelease.url, "/gelamac/downloads/GelaMac-macOS-arm64.zip");
 });
-test("GelaMac é um aplicativo após Codex Reset, com compatibilidade real e rota interna", () => {
-  const codexIndex = products.findIndex(app => app.slug === "codex-reset");
-  const gelamacIndex = products.findIndex(app => app.slug === "gelamac");
-  const trioIndex = products.findIndex(app => app.slug === "trio");
-  assert.ok(codexIndex >= 0 && codexIndex < gelamacIndex && gelamacIndex < trioIndex);
-  const app = products[gelamacIndex];
+test("LUM4 abre o catálogo e GelaMac fica entre Trio e Codex Reset", () => {
+  assert.deepEqual(products.map(app => app.slug), [
+    "lum4", "beira", "trio", "gelamac", "codex-reset", "notchficator", "jacopiei",
+  ]);
+});
+test("GelaMac mantém a compatibilidade e a rota interna", () => {
+  const app = products.find(app => app.slug === "gelamac");
+  assert.ok(app);
   assert.equal(app.slug, "gelamac");
   assert.equal(app.url, "/gelamac/");
   assert.ok(app.platforms.includes("Com ventoinhas"));

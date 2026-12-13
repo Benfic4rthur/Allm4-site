@@ -76,7 +76,7 @@ body,button{font-family:Geist,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-s
 :lang(en) .hero h1{font-size:clamp(44px,min(5.15vw,10.3svh),113px)}
 .hero-copy>p{
   margin-top:clamp(20px,3.2svh,36px);font-size:clamp(16px,min(1.28vw,2.28svh),23px);
-  max-width:min(44vw,29em);letter-spacing:-.012em;line-height:1.58;color:var(--sky-copy);text-wrap:pretty;
+  max-width:min(44vw,32em);letter-spacing:-.012em;line-height:1.58;color:var(--sky-copy);text-wrap:balance;
 }
 .hero-actions{margin-top:clamp(24px,3.8svh,44px);gap:30px;font-size:clamp(15px,1.04vw,18px)}
 .hero-actions .primary,.hero-actions .profile-link{font-size:inherit;line-height:1.3;gap:12px;font-weight:500;transition:background-color .18s,transform .18s var(--ease)}

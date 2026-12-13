@@ -1,6 +1,7 @@
 // Studio homepage translations.
 export const previewI18nOverrides = {
   en: {
+    'Algumas coisas já deveriam vir de fábrica. Até lá, a gente resolve. Aplicativos multiplataforma e extensões para facilitar o seu dia a dia.': 'Some things should come built in. Until then, we’ve got you covered. Cross-platform apps and browser extensions to make everyday life easier.',
     'Visualização dos aplicativos': 'App view',
     'Galeria': 'Gallery',
     'Lista': 'List',
@@ -29,6 +30,7 @@ export const previewI18nOverrides = {
     'Full Stack Developer': 'Full Stack Developer',
   },
   es: {
+    'Algumas coisas já deveriam vir de fábrica. Até lá, a gente resolve. Aplicativos multiplataforma e extensões para facilitar o seu dia a dia.': 'Algunas cosas ya deberían venir de fábrica. Mientras tanto, nos encargamos nosotros. Aplicaciones multiplataforma y extensiones para facilitarte el día a día.',
     'Visualização dos aplicativos': 'Vista de aplicaciones',
     'Galeria': 'Galería',
     'Lista': 'Lista',

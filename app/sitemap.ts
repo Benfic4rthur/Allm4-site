@@ -49,5 +49,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: "https://allm4.com/reactbot/",
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
   ];
 }

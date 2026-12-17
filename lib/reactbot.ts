@@ -1,0 +1,15 @@
+export const repository = "https://github.com/Benfic4rthur/react-bot";
+export const latest = repository + "/releases/latest";
+export const api = "https://api.github.com/repos/Benfic4rthur/react-bot/releases/latest";
+
+export function installer(release: unknown): string {
+  if (!release || typeof release !== "object") return latest;
+  const {draft, prerelease, tag_name: tag, assets} = release as Record<string, unknown>;
+  if (draft !== false || prerelease !== false || typeof tag !== "string" ||
+      !/^v?\d+(?:\.\d+){1,3}$/.test(tag) || !Array.isArray(assets)) return latest;
+  const matches = assets.filter(a => typeof a?.name === "string" &&
+    /^ReactBot-Setup-\d+(?:\.\d+){1,3}-x64\.exe$/.test(a.name) &&
+    a.browser_download_url === repository + "/releases/download/" + tag + "/" + a.name &&
+    (!a.state || a.state === "uploaded"));
+  return matches.length === 1 ? matches[0].browser_download_url : latest;
+}

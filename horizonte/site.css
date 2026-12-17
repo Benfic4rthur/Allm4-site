@@ -259,7 +259,7 @@ body,button{font-family:Geist,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-s
   .hero h1,:lang(en) .hero h1{font-size:clamp(36px,min(9.5vw,7.8svh),83px)}
   .hero-copy>p{max-width:min(95%,33em);margin-top:20px;font-size:clamp(16px,2.2vw,21px);line-height:1.52}
   .hero-actions{margin-top:24px}
-  .app-shelf{--icon:min(7.3vw,54px);--dock-gap:calc(var(--icon)*.2);bottom:clamp(18px,3svh,40px)}
+  .app-shelf{--icon:min(6.6vw,54px);--dock-gap:calc(var(--icon)*.2);bottom:clamp(18px,3svh,40px)}
 }
 @media(max-width:760px){
   .shell:not(.site-header):not(.hero-copy){width:min(580px,calc(100% - var(--gutter)*2))}
@@ -311,7 +311,7 @@ body,button{font-family:Geist,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-s
   .hero-actions .profile-link{gap:4px}
   .hero-actions .profile-link svg{width:14px;height:14px}
   .sky:after{background-position:94% bottom}
-  .app-shelf{--icon:7.65vw;--dock-gap:1.1vw;padding:8px;border-radius:16px}
+  .app-shelf{--icon:6.95vw;--dock-gap:.95vw;padding:8px;border-radius:16px}
   .app-shelf-tray a{height:clamp(32px,8vw,46px)}
   .app-shelf-tray li:first-child a>span{left:0;transform:none}
   .app-shelf-tray li:last-child a>span{left:auto;right:0;transform:none}
@@ -340,3 +340,15 @@ body,button{font-family:Geist,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-s
   .hero *,.site-header *,.catalog-entry *,.extension-entry *{transition:none!important;animation:none!important}
   .app-shelf-tray a:is(:hover,:focus-visible) img{transform:none}
 }
+
+.rb-home{padding-bottom:clamp(64px,8vw,130px)}
+.rb-home h2{font-size:clamp(31px,4.1vw,62px);letter-spacing:var(--heading);line-height:1.08;margin-bottom:32px}
+.rb-home a{display:flex;gap:22px;align-items:center;border-block:1px solid var(--line);padding:32px 0}
+.rb-home img{border-radius:24%;transition:transform .3s}
+.rb-home a:hover img{transform:rotate(-6deg)}
+.rb-home h3{font-size:28px;letter-spacing:-.04em}
+.rb-home p{color:var(--body)}
+.rb-home span{margin-left:auto;color:var(--blue);white-space:nowrap}
+.rb-home svg{color:var(--blue);flex:none}
+@media(max-width:1050px){.rb-home span{display:none}.rb-home svg{margin-left:auto}.site-header .main-nav{gap:14px}}
+@media(max-width:650px){.rb-home img{width:56px}.rb-home a{gap:12px;align-items:start}.rb-home p{font-size:14px}.rb-home h3{font-size:23px}.rb-home svg{margin-top:7px}}

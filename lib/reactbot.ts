@@ -13,3 +13,10 @@ export function installer(release: unknown): string {
     (!a.state || a.state === "uploaded"));
   return matches.length === 1 ? matches[0].browser_download_url : latest;
 }
+
+export function releaseTag(release: unknown): string | null {
+  if (!release || typeof release !== "object") return null;
+  const { draft, prerelease, tag_name: tag } = release as Record<string, unknown>;
+  if (draft !== false || prerelease !== false || typeof tag !== "string") return null;
+  return /^v?\d+(?:\.\d+){1,3}$/.test(tag) ? (tag.startsWith("v") ? tag : "v" + tag) : null;
+}

@@ -1,6 +1,7 @@
-export const repository = "https://github.com/Benfic4rthur/react-bot";
+const repo = "Benfic4rthur/tunabot";
+export const repository = "https://github.com/" + repo;
 export const latest = repository + "/releases/latest";
-export const api = "https://api.github.com/repos/Benfic4rthur/react-bot/releases/latest";
+export const api = "https://api.github.com/repos/" + repo + "/releases/latest";
 
 export function installer(release: unknown): string {
   if (!release || typeof release !== "object") return latest;

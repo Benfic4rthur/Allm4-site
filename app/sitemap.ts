@@ -50,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: "https://allm4.com/reactbot/",
+      url: "https://allm4.com/tunabot/",
       changeFrequency: "weekly",
       priority: 0.8,
     },

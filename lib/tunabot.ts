@@ -8,10 +8,12 @@ export function installer(release: unknown): string {
   if (draft !== false || prerelease !== false || typeof tag !== "string" ||
       !/^v?\d+(?:\.\d+){1,3}$/.test(tag) || !Array.isArray(assets)) return latest;
   const matches = assets.filter(a => typeof a?.name === "string" &&
-    /^ReactBot-Setup-\d+(?:\.\d+){1,3}-x64\.exe$/.test(a.name) &&
+    /^(?:TunaBot|ReactBot)-Setup-\d+(?:\.\d+){1,3}-x64\.exe$/.test(a.name) &&
     a.browser_download_url === repository + "/releases/download/" + tag + "/" + a.name &&
     (!a.state || a.state === "uploaded"));
-  return matches.length === 1 ? matches[0].browser_download_url : latest;
+  const renamed = matches.filter(a => a.name.startsWith("TunaBot-"));
+  const candidates = renamed.length ? renamed : matches;
+  return candidates.length === 1 ? candidates[0].browser_download_url : latest;
 }
 
 export function releaseTag(release: unknown): string | null {

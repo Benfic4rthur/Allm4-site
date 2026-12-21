@@ -22,7 +22,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useSiteLanguage, translate } from "@/lib/i18n/runtime";
-import { api, installer, latest, releaseTag, repository } from "@/lib/reactbot";
+import { api, installer, latest, releaseTag, repository } from "@/lib/tunabot";
 import { AgentAvatar, Mascot, colors, palettes } from "./mascot";
 
 const STEP_MS = 5200;
@@ -339,7 +339,7 @@ export default function Workspace() {
             <img src="/brand/allm4-mark.svg" width="28" height="24" alt="" />
             <span>ALLM4</span>
           </a>
-          <nav className="rb-nav" aria-label="ReactBot">
+          <nav className="rb-nav" aria-label="TunaBot">
             <a href="#equipe">{t("A equipe")}</a>
             <a href="#projetos">{t("Projetos e conversas")}</a>
             <a href="#guia">{t("Antes de começar")}</a>
@@ -354,9 +354,9 @@ export default function Workspace() {
         <div className="rb-intro">
           <div className="rb-brand">
             <span className="rb-brand-icon">
-              <img src="/reactbot/icon.png" width="54" height="54" alt="" />
+              <img src="/tunabot/icon.png" width="54" height="54" alt="" />
             </span>
-            <span className="rb-brand-name">ReactBot</span>
+            <span className="rb-brand-name">TunaBot</span>
             <span className="rb-pill">
               Windows x64{tag ? ` · ${tag}` : ""}
             </span>
@@ -369,7 +369,7 @@ export default function Workspace() {
 
           <p>
             {t(
-              "Você pede o plano a uma IA, copia para outra implementar e leva o código a uma terceira para revisar. No ReactBot, os agentes passam o trabalho entre si na mesma conversa.",
+              "Você pede o plano a uma IA, copia para outra implementar e leva o código a uma terceira para revisar. No TunaBot, os agentes passam o trabalho entre si na mesma conversa.",
             )}
           </p>
 
@@ -839,7 +839,7 @@ export default function Workspace() {
         <div className="rb-cta-card">
           <div className="rb-cta-glow" aria-hidden="true" />
           <div className="rb-cta-emblem" aria-hidden="true">
-            <img src="/reactbot/icon.png" width="64" height="64" alt="" />
+            <img src="/tunabot/icon.png" width="64" height="64" alt="" />
             <div className="rb-cta-trio">
               <AgentAvatar id={0} size={22} />
               <AgentAvatar id={1} size={22} />
@@ -876,12 +876,12 @@ export default function Workspace() {
         </a>
         <div className="rb-footer-links">
           <a href={repository} target="_blank" rel="noopener noreferrer">
-            ReactBot
+            TunaBot
           </a>
           <a href="https://github.com/openbot-hub/openbot" target="_blank" rel="noopener noreferrer">
             OpenBot
           </a>
-          <a href="/reactbot/LICENSE.txt">PolyForm Noncommercial 1.0.0</a>
+          <a href="/tunabot/LICENSE.txt">PolyForm Noncommercial 1.0.0</a>
         </div>
       </footer>
     </main>

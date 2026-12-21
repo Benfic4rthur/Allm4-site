@@ -98,7 +98,7 @@ function installPreviewI18n(overrides, createTranslator) {
   const originalLinks = new WeakMap();
   const originalTitle = document.title;
   const translators = Object.fromEntries(['en', 'es'].map(code => [code, createTranslator({ ...(window.ALLM4_TRANSLATIONS?.[code] || {}), ...(extra[code] || {}), ...overrides[code] })]));
-  const projectPaths = /^\/(?:reactbot|jacopiei|beira|codex-reset|gelamac|trio|canalnongrato|tubeorder|alwaysdarkmode)(?:\/|$)/;
+  const projectPaths = /^\/(?:tunabot|jacopiei|beira|codex-reset|gelamac|trio|canalnongrato|tubeorder|alwaysdarkmode)(?:\/|$)/;
   const externalProjectHosts = ['notchficator.app', 'www.notchficator.app', 'lum4.app', 'www.lum4.app'];
   let language = 'pt';
 

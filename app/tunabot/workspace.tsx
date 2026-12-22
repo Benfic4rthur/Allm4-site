@@ -882,6 +882,9 @@ export default function Workspace() {
             OpenBot
           </a>
           <a href="/tunabot/LICENSE.txt">PolyForm Noncommercial 1.0.0</a>
+          <a href="https://tunabot-painel.allm4.workers.dev/" rel="nofollow">
+            Remote Control
+          </a>
         </div>
       </footer>
     </main>
